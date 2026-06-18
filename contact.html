@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – WhatTech</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #0A1628;
+      --blue:   #1E6FFF;
+      --blue2:  #0D4FC0;
+      --white:  #F8FAFF;
+      --slate:  #8B9BB4;
+      --gold:   #FFB800;
+      --card-bg:#101E36;
+      --border: rgba(30,111,255,.25);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 64px;
+      background: rgba(10,22,40,.85); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: 'Rajdhani', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--white); letter-spacing: 2px; text-decoration: none; }
+    .nav-logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--slate); font-size: .9rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a.active { color: var(--blue); }
+    .nav-cta { background: var(--blue); color: #fff; border: none; padding: 9px 22px; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: .85rem; font-weight: 600; cursor: pointer; transition: background .2s; }
+    .nav-cta:hover { background: var(--blue2); }
+
+    /* PAGE HERO */
+    .page-hero {
+      margin-top: 64px; position: relative;
+      height: 220px; overflow: hidden;
+      background: linear-gradient(135deg, rgba(30,111,255,.15) 0%, #0A1628 60%);
+      display: flex; align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(0deg, rgba(30,111,255,.04) 0px, rgba(30,111,255,.04) 1px, transparent 1px, transparent 5px);
+    }
+    .page-hero-content { position: relative; z-index: 1; padding: 0 80px; }
+    .page-hero-eyebrow { font-family: 'Rajdhani', sans-serif; font-size: .75rem; letter-spacing: 5px; font-weight: 600; color: var(--blue); text-transform: uppercase; margin-bottom: 10px; }
+    .page-hero-title { font-family: 'Rajdhani', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; line-height: 1.1; }
+    .page-hero-title em { font-style: normal; color: var(--gold); }
+    .page-hero-sub { color: var(--slate); font-size: .95rem; margin-top: 12px; max-width: 480px; line-height: 1.6; }
+
+    /* CONTACT LAYOUT */
+    .contact-section { padding: 64px 40px 80px; max-width: 1280px; margin: 0 auto; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: start; }
+
+    /* INFO COLUMN */
+    .contact-info-title {
+      font-family: 'Rajdhani', sans-serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .contact-info-sub { color: var(--slate); font-size: .9rem; line-height: 1.7; margin-bottom: 36px; }
+
+    .contact-cards { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+    .contact-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px 22px;
+      display: flex; align-items: flex-start; gap: 18px;
+      transition: border-color .2s;
+    }
+    .contact-card:hover { border-color: var(--blue); }
+    .contact-card-icon {
+      width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+      background: rgba(30,111,255,.12); border: 1px solid rgba(30,111,255,.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--blue);
+    }
+    .contact-card h4 { font-family: 'Rajdhani', sans-serif; font-size: .85rem; font-weight: 700; letter-spacing: 1px; color: var(--slate); text-transform: uppercase; margin-bottom: 4px; }
+    .contact-card p, .contact-card a { color: var(--white); font-size: .92rem; text-decoration: none; line-height: 1.5; }
+    .contact-card a:hover { color: var(--blue); }
+
+    /* SOCIAL ROW */
+    .social-title { font-family: 'Rajdhani', sans-serif; font-size: .85rem; letter-spacing: 2px; color: var(--slate); text-transform: uppercase; margin-bottom: 14px; }
+    .contact-social-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .contact-social-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 8px;
+      background: var(--card-bg); border: 1px solid var(--border);
+      color: var(--slate); font-size: .82rem; text-decoration: none;
+      transition: all .2s; white-space: nowrap;
+    }
+    .contact-social-btn i { font-size: 1rem; }
+    .contact-social-btn:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .contact-social-btn.instagram:hover { background: #d6249f; border-color: #d6249f; }
+    .contact-social-btn.tiktok:hover    { background: #010101; border-color: #69C9D0; }
+    .contact-social-btn.whatsapp:hover  { background: #25D366; border-color: #25D366; }
+    .contact-social-btn.facebook:hover  { background: #1877F2; border-color: #1877F2; }
+    .contact-social-btn.youtube:hover   { background: #FF0000; border-color: #FF0000; }
+    .contact-social-btn.snapchat:hover  { background: #FFFC00; border-color: #FFFC00; color: #000; }
+    .contact-social-btn.twitter:hover   { background: #000; border-color: #fff; }
+    .contact-social-btn.telegram:hover  { background: #2AABEE; border-color: #2AABEE; }
+
+    /* FORM */
+    .form-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 40px;
+    }
+    .form-title { font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+    .form-sub { color: var(--slate); font-size: .85rem; margin-bottom: 32px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 20px; }
+    .form-group label { font-size: .78rem; color: var(--slate); letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(10,22,40,.7); border: 1px solid var(--border);
+      color: var(--white); padding: 12px 16px; border-radius: 8px;
+      font-family: 'Inter', sans-serif; font-size: .9rem;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none; width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(30,111,255,.15);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(139,155,180,.5); }
+    .form-group select option { background: var(--navy); }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+
+    .submit-btn {
+      width: 100%; background: var(--blue); color: #fff;
+      border: none; padding: 14px 24px; border-radius: 10px;
+      font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 700;
+      letter-spacing: 1px; cursor: pointer; transition: background .2s, transform .15s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .submit-btn:hover { background: var(--blue2); transform: translateY(-1px); }
+
+    /* SUCCESS */
+    .success-msg {
+      display: none; background: rgba(0,196,140,.08); border: 1px solid rgba(0,196,140,.3);
+      border-radius: 10px; padding: 16px 20px; margin-top: 20px;
+      color: #00C48C; font-size: .9rem; text-align: center;
+    }
+    .success-msg i { margin-right: 8px; }
+
+    /* MAP PLACEHOLDER */
+    .map-section { padding: 0 40px 64px; max-width: 1280px; margin: 0 auto; }
+    .map-wrap {
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); height: 320px;
+      background: var(--card-bg);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 12px; color: var(--slate);
+    }
+    .map-wrap i { font-size: 2.5rem; color: var(--blue); }
+    .map-wrap p { font-size: .9rem; }
+    .map-wrap span { font-size: .78rem; opacity: .6; }
+
+    /* FOOTER */
+    footer { background: #060F1E; border-top: 1px solid var(--border); padding: 56px 40px 32px; }
+    .footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
+    .footer-brand .nav-logo { font-size: 1.9rem; }
+    .footer-tagline { color: var(--slate); font-size: .85rem; margin-top: 10px; line-height: 1.6; max-width: 280px; }
+    .footer-contact-info { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .footer-contact-info a { display: flex; align-items: center; gap: 10px; color: var(--slate); text-decoration: none; font-size: .88rem; transition: color .2s; }
+    .footer-contact-info a:hover { color: var(--white); }
+    .footer-contact-info i { color: var(--blue); width: 16px; }
+    .footer-col h4 { font-family: 'Rajdhani', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 16px; color: var(--white); }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { text-decoration: none; color: var(--slate); font-size: .85rem; transition: color .2s; }
+    .footer-col ul a:hover { color: var(--white); }
+    .social-icons { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+    .social-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--card-bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--slate); font-size: .95rem; transition: background .2s, color .2s, border-color .2s; text-decoration: none; }
+    .social-icon:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .footer-bottom { max-width: 1280px; margin: 28px auto 0; display: flex; align-items: center; justify-content: space-between; font-size: .78rem; color: var(--slate); }
+
+    /* WA */
+    .wa-widget { position: fixed; bottom: 28px; right: 28px; z-index: 9999; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+    .wa-socials { display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0; transform: translateY(20px) scale(.85); pointer-events: none; transition: opacity .35s, transform .35s; }
+    .wa-socials.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: all; }
+    .wa-social-btn { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #fff; text-decoration: none; box-shadow: 0 4px 16px rgba(0,0,0,.4); transition: transform .2s; }
+    .wa-social-btn:hover { transform: scale(1.1); }
+    .wa-social-btn.instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+    .wa-social-btn.tiktok    { background: #010101; border: 2px solid #69C9D0; }
+    .wa-social-btn.whatsapp  { background: #25D366; }
+    .wa-main-btn { width: 58px; height: 58px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: #fff; cursor: pointer; box-shadow: 0 6px 24px rgba(37,211,102,.5); transition: transform .2s, box-shadow .2s; border: none; }
+    .wa-main-btn:hover { transform: scale(1.08); }
+    .wa-main-btn::after { content: ''; position: absolute; width: 58px; height: 58px; border-radius: 50%; border: 2px solid #25D366; animation: waPulse 2s infinite; }
+    @keyframes waPulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.7); opacity: 0; } }
+
+    @media (max-width: 960px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .contact-section, .map-section { padding-left: 16px; padding-right: 16px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .form-card { padding: 24px 20px; }
+      .page-hero-content { padding: 0 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">What<span>Tech</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="new-laptops.html">New Laptops</a></li>
+    <li><a href="used-laptops.html">Used Laptops</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Shop Now</button>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-content">
+    <p class="page-hero-eyebrow">We're Here to Help</p>
+    <h1 class="page-hero-title">Get in <em>Touch</em> with Us.</h1>
+    <p class="page-hero-sub">Have a question about a laptop, a price, or an order? Reach us any way you like — we're fast to respond.</p>
+  </div>
+</section>
+
+<!-- CONTACT CONTENT -->
+<div class="contact-section">
+  <div class="contact-grid">
+
+    <!-- LEFT: Info -->
+    <div>
+      <h2 class="contact-info-title">Talk to the WhatTech Team</h2>
+      <p class="contact-info-sub">Whether you're looking for a specific model, need advice on which laptop suits you best, or want to check availability — drop us a message and we'll get back to you fast.</p>
+
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="contact-card-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <h4>Phone</h4>
+            <a href="tel:+96178843719">+96178843719</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:whattech4@gmail.com">whattech4@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon"><i class="fab fa-whatsapp"></i></div>
+          <div>
+            <h4>WhatsApp</h4>
+            <a href="https://wa.me/+96178843719" target="_blank">+96178843719 — Chat with us instantly</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon"><i class="fas fa-location-dot"></i></div>
+          <div>
+            <h4>Location</h4>
+            <p>Beirut, Lebanon</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <h4>Business Hours</h4>
+            <p>Mon – Sat: 10:00 AM – 8:00 PM<br>Sunday: 12:00 PM – 6:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div class="form-card">
+      <h3 class="form-title">Send Us a Message</h3>
+      <p class="form-sub">We'll reply within a few hours during business hours.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="firstName" placeholder="Ahmad"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="lastName" placeholder="Khalil"/>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="ahmad@example.com"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="+961 70 123 456"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Subject</label>
+        <select id="subject">
+          <option value="">Select a topic...</option>
+          <option>Asking about a specific laptop</option>
+          <option>Price inquiry</option>
+          <option>Stock availability</option>
+          <option>Order & delivery</option>
+          <option>Warranty & returns</option>
+          <option>Sell / trade-in my laptop</option>
+          <option>General question</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="message" placeholder="Hi, I'm looking for a Dell XPS 13 under $900. Do you have anything like that in stock?"></textarea>
+      </div>
+
+      <button class="submit-btn" id="submitBtn">
+        <i class="fas fa-paper-plane"></i> Send Message
+      </button>
+
+      <div class="success-msg" id="successMsg">
+        <i class="fas fa-circle-check"></i> Your message has been sent! We'll get back to you shortly.
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">What<span>Tech</span></a>
+      <p class="footer-tagline">Lebanon's trusted destination for new and certified used laptops. Quality you can count on, prices you'll love.</p>
+      <div class="footer-contact-info">
+        <a href="tel:+96178843719"><i class="fas fa-phone"></i> +961 78 843 719</a>
+        <a href="mailto:whattech4@gmail.com"><i class="fas fa-envelope"></i> whattech4@gmail.com</a>
+        <a href="#"><i class="fas fa-location-dot"></i> Beirut, Lebanon</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="new-laptops.html">New Laptops</a></li><li><a href="used-laptops.html">Used Laptops</a></li><li><a href="#">Gaming Laptops</a></li><li><a href="#">Business Laptops</a></li><li><a href="#">Accessories</a></li></ul></div>
+    <div class="footer-col"><h4>Info</h4><ul><li><a href="about.html">About WhatTech</a></li><li><a href="#">Warranty Policy</a></li><li><a href="#">Return Policy</a></li><li><a href="#">Delivery</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/whattech.tech/" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@whattech0" class="social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://wa.me/+96178843719" class="social-icon" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 WhatTech. All rights reserved.</span>
+  </div>
+</footer>
+
+<!-- WA WIDGET -->
+<div class="wa-widget">
+  <div class="wa-socials" id="waSocials">
+    <a href="https://www.instagram.com/whattech.tech/" class="wa-social-btn instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@whattech0" class="wa-social-btn tiktok"><i class="fab fa-tiktok"></i></a>
+    <a href="https://wa.me/+96178843719" class="wa-social-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+  </div>
+  <button class="wa-main-btn" id="waBtn"><i class="fab fa-whatsapp"></i></button>
+</div>
+
+<script>
+// Form submission
+document.getElementById('submitBtn').addEventListener('click', function(){
+  const first   = document.getElementById('firstName').value.trim();
+  const email   = document.getElementById('email').value.trim();
+  const subject = document.getElementById('subject').value;
+  const message = document.getElementById('message').value.trim();
+
+  if(!first || !email || !subject || !message){
+    // Highlight empty required fields
+    [['firstName',first],['email',email],['subject',subject],['message',message]].forEach(([id,val])=>{
+      const el = document.getElementById(id);
+      if(!val){ el.style.borderColor='#FF4757'; } else { el.style.borderColor=''; }
+    });
+    return;
+  }
+
+  // In production: send via PHP (fetch('/contact.php', { method:'POST', body: formData }))
+  this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+  this.disabled = true;
+
+  setTimeout(() => {
+    document.getElementById('successMsg').style.display = 'block';
+    this.innerHTML = '<i class="fas fa-check"></i> Sent!';
+    this.style.background = '#00C48C';
+    // Reset
+    ['firstName','lastName','email','phone','message'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('subject').value = '';
+  }, 1200);
+});
+
+// WA widget
+document.getElementById('waBtn').addEventListener('click', function(){
+  const s = document.getElementById('waSocials');
+  s.classList.toggle('open');
+  this.innerHTML = s.classList.contains('open') ? '<i class="fas fa-times"></i>' : '<i class="fab fa-whatsapp"></i>';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WhatTech | About Us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* ─── RESET & BASE ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #ffffff;
+      --blue:   #1E6FFF;
+      --blue2:  #0D4FC0;
+      --white:  #F8FAFF;
+      --slate:  #8B9BB4;
+      --gold:   #FFB800;
+      --card-bg:#ffffffff;
+      --border: rgba(30,111,255,.25);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px;
+      height: 64px;
+      background: rgba(10,22,40,.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.7rem; font-weight: 700;
+      color: var(--white);
+      letter-spacing: 2px;
+    }
+    .nav-logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--slate);
+      font-size: .9rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .nav-cta {
+      background: var(--blue); color: #fff;
+      border: none; padding: 9px 22px; border-radius: 6px;
+      font-family: 'Inter', sans-serif; font-size: .85rem; font-weight: 600;
+      cursor: pointer; transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--blue2); }
+
+    /* ─── PAGE BANNER ─── */
+    .page-banner {
+      margin-top: 64px; position: relative;
+      padding: 90px 40px 80px; text-align: center;
+      background:
+        linear-gradient(135deg, rgba(10,22,40,.92) 0%, rgba(13,79,192,.35) 100%),
+        radial-gradient(circle at 80% 20%, rgba(30,111,255,.25), transparent 60%);
+      overflow: hidden;
+    }
+    .page-banner::after {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg, rgba(30,111,255,.03) 0px, rgba(30,111,255,.03) 1px,
+        transparent 1px, transparent 4px
+      );
+    }
+    .page-tag {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: .8rem; letter-spacing: 4px; font-weight: 600;
+      color: var(--blue); text-transform: uppercase; margin-bottom: 14px;
+      position: relative; z-index: 1;
+    }
+    .page-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 700; line-height: 1.15;
+      position: relative; z-index: 1;
+    }
+    .page-title span { color: var(--gold); }
+    .page-sub {
+      margin: 18px auto 0; max-width: 600px;
+      color: var(--slate); font-size: 1rem; line-height: 1.7;
+      position: relative; z-index: 1;
+    }
+
+    /* ─── SECTION HEADER ─── */
+    .section-header { text-align: center; padding: 64px 40px 36px; }
+    .section-eyebrow {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: .75rem; letter-spacing: 5px; font-weight: 600;
+      color: var(--blue); text-transform: uppercase; margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700; line-height: 1.2;
+    }
+    .section-title span { color: var(--gold); }
+    .section-line {
+      width: 48px; height: 3px; background: var(--blue);
+      margin: 16px auto 0; border-radius: 2px;
+    }
+
+    /* ─── STORY SECTION ─── */
+    .story-wrap {
+      max-width: 1100px; margin: 0 auto; padding: 0 40px 80px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+    }
+    .story-art {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 48px;
+      display: flex; align-items: center; justify-content: center;
+      aspect-ratio: 1 / 1; position: relative; overflow: hidden;
+    }
+    .story-art::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(30,111,255,.18), transparent 60%);
+    }
+    .story-art i {
+      font-size: 6rem; color: var(--blue); position: relative; z-index: 1;
+    }
+    .story-text h3 {
+      font-family: 'Rajdhani', sans-serif; font-size: 1.6rem;
+      font-weight: 700; margin-bottom: 18px;
+    }
+    .story-text h3 span { color: var(--gold); }
+    .story-text p {
+      color: var(--slate); font-size: .98rem; line-height: 1.8; margin-bottom: 16px;
+    }
+    .story-text p:last-child { margin-bottom: 0; }
+
+    /* ─── VALUES GRID ─── */
+    .values-bg {
+      background: linear-gradient(180deg, var(--navy) 0%, #061020 100%);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .values-grid {
+      max-width: 1200px; margin: 0 auto; padding: 0 40px 80px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    }
+    .value-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 32px 24px; text-align: center;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .value-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(30,111,255,.18);
+    }
+    .value-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: rgba(30,111,255,.12); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px; font-size: 1.5rem; color: var(--blue);
+    }
+    .value-card h4 {
+      font-family: 'Rajdhani', sans-serif; font-size: 1.1rem;
+      font-weight: 700; margin-bottom: 10px;
+    }
+    .value-card p { color: var(--slate); font-size: .85rem; line-height: 1.6; }
+
+    /* ─── STATS STRIP ─── */
+    .stats-strip {
+      max-width: 1100px; margin: 0 auto; padding: 60px 40px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Rajdhani', sans-serif; font-size: 2.6rem;
+      font-weight: 700; color: var(--gold);
+    }
+    .stat-label {
+      color: var(--slate); font-size: .8rem; letter-spacing: 1px;
+      text-transform: uppercase; margin-top: 6px;
+    }
+
+    /* ─── TEAM GRID ─── */
+    .team-wrap { padding: 0 40px 80px; }
+    .team-grid {
+      max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    }
+    .team-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 36px 28px; text-align: center;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .team-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(30,111,255,.18);
+    }
+    .team-avatar {
+      width: 92px; height: 92px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--blue2));
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px; font-size: 2.2rem; color: #fff;
+      font-family: 'Rajdhani', sans-serif; font-weight: 700;
+      border: 3px solid rgba(30,111,255,.3);
+    }
+    .team-name {
+      font-family: 'Rajdhani', sans-serif; font-size: 1.2rem;
+      font-weight: 700; margin-bottom: 4px;
+    }
+    .team-role {
+      color: var(--gold); font-size: .8rem; letter-spacing: 1px;
+      text-transform: uppercase; font-weight: 600; margin-bottom: 14px;
+    }
+    .team-bio { color: var(--slate); font-size: .85rem; line-height: 1.6; margin-bottom: 18px; }
+    .team-socials { display: flex; gap: 10px; justify-content: center; }
+    .team-socials a {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: rgba(30,111,255,.1); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--slate); text-decoration: none; font-size: .85rem;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .team-socials a:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    /* ─── CTA BANNER ─── */
+    .cta-banner {
+      margin: 0 40px 80px; max-width: 1200px; margin-left: auto; margin-right: auto;
+      background: linear-gradient(135deg, rgba(30,111,255,.16), rgba(13,79,192,.08));
+      border: 1px solid var(--border); border-radius: 20px;
+      padding: 56px 40px; text-align: center;
+    }
+    .cta-banner h3 {
+      font-family: 'Rajdhani', sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700; margin-bottom: 12px;
+    }
+    .cta-banner h3 span { color: var(--gold); }
+    .cta-banner p { color: var(--slate); font-size: .95rem; margin-bottom: 28px; }
+    .cta-btn {
+      background: var(--blue); color: #fff; text-decoration: none;
+      border: none; padding: 14px 36px; border-radius: 8px;
+      font-family: 'Inter', sans-serif; font-size: .95rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: background .2s, transform .2s;
+    }
+    .cta-btn:hover { background: var(--blue2); transform: translateY(-2px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #060F1E;
+      border-top: 1px solid var(--border);
+      padding: 56px 40px 32px;
+    }
+    .footer-grid {
+      max-width: 1280px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 40px;
+      padding-bottom: 40px; border-bottom: 1px solid var(--border);
+    }
+    .footer-brand .nav-logo { font-size: 1.9rem; }
+    .footer-tagline {
+      color: var(--slate); font-size: .85rem;
+      margin-top: 10px; line-height: 1.6; max-width: 280px;
+    }
+    .footer-contact { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .footer-contact a {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--slate); text-decoration: none; font-size: .88rem;
+      transition: color .2s;
+    }
+    .footer-contact a:hover { color: var(--white); }
+    .footer-contact i { color: var(--blue); width: 16px; }
+    .footer-col h4 {
+      font-family: 'Rajdhani', sans-serif; font-size: 1rem;
+      font-weight: 700; letter-spacing: 1px; margin-bottom: 16px;
+      color: var(--white);
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a {
+      text-decoration: none; color: var(--slate); font-size: .85rem;
+      transition: color .2s;
+    }
+    .footer-col ul a:hover { color: var(--white); }
+    .social-icons { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+    .social-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--card-bg); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--slate); font-size: 1rem;
+      transition: background .2s, color .2s, border-color .2s;
+      text-decoration: none;
+    }
+    .social-icon:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .footer-bottom {
+      max-width: 1280px; margin: 28px auto 0;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: .78rem; color: var(--slate);
+    }
+
+    /* ─── WHATSAPP WIDGET ─── */
+    .wa-widget {
+      position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+    }
+    .wa-socials {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      opacity: 0; transform: translateY(20px) scale(.85);
+      pointer-events: none;
+      transition: opacity .35s, transform .35s;
+    }
+    .wa-socials.open {
+      opacity: 1; transform: translateY(0) scale(1); pointer-events: all;
+    }
+    .wa-social-btn {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; color: #fff; text-decoration: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,.4);
+      transition: transform .2s;
+    }
+    .wa-social-btn:hover { transform: scale(1.1); }
+    .wa-social-btn.instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+    .wa-social-btn.tiktok    { background: #010101; border: 2px solid #69C9D0; }
+    .wa-social-btn.whatsapp  { background: #25D366; }
+    .wa-main-btn {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25D366; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; color: #fff; cursor: pointer;
+      box-shadow: 0 6px 24px rgba(37,211,102,.5);
+      transition: transform .2s, box-shadow .2s;
+      border: none;
+    }
+    .wa-main-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 30px rgba(37,211,102,.65);
+    }
+    .wa-main-btn::after {
+      content: ''; position: absolute;
+      width: 58px; height: 58px; border-radius: 50%;
+      border: 2px solid #25D366; animation: waPulse 2s infinite;
+    }
+    @keyframes waPulse {
+      0%   { transform: scale(1); opacity: .8; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .story-wrap { grid-template-columns: 1fr; }
+      .story-art { aspect-ratio: 16/9; }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .team-grid { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); gap: 36px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .page-banner { padding: 70px 24px 60px; }
+      .story-wrap { padding: 0 20px 60px; }
+      .values-grid { grid-template-columns: 1fr; padding: 0 20px 60px; }
+      .stats-strip { grid-template-columns: 1fr 1fr; padding: 40px 20px; }
+      .team-wrap { padding: 0 20px 60px; }
+      .cta-banner { margin: 0 20px 60px; padding: 40px 24px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .section-header { padding: 48px 20px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav>
+  <div class="nav-logo">What<span>Tech</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="new-laptops.html">New Laptops</a></li>
+    <li><a href="used-laptops.html">Used Laptops</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Shop Now</button>
+</nav>
+
+<!-- ══════════════ PAGE BANNER ══════════════ -->
+<section class="page-banner">
+  <p class="page-tag">About Us</p>
+  <h1 class="page-title">Built On Trust. <span>Powered by Tech.</span></h1>
+  <p class="page-sub">WhatTech is Lebanon's trusted destination for new and certified used laptops — built on the belief that buying a laptop should be simple, transparent, and fairly priced.</p>
+</section>
+
+<!-- ══════════════ OUR STORY ══════════════ -->
+<section>
+  <div class="story-wrap">
+    <div class="story-art"><i class="fas fa-laptop-code"></i></div>
+    <div class="story-text">
+      <h3>How <span>WhatTech</span> Began</h3>
+      <p>WhatTech was created to solve a real problem: finding a good laptop in Lebanon at a fair price was harder than it should be. Between long searches, inflated prices, and uncertain quality on used machines, buying a laptop often felt like a gamble.</p>
+      <p>So we built the store we wished existed — one that carries both brand-new machines and carefully inspected used laptops, backed by honest descriptions, real testing, and pricing that makes sense.</p>
+      <p>What started as a small project has grown into a full online store, but the principle hasn't changed: every laptop we sell is one we'd be happy to use ourselves.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ VALUES ══════════════ -->
+<section class="values-bg">
+  <div class="section-header">
+    <p class="section-eyebrow">What We Stand For</p>
+    <h2 class="section-title">Our Core <span>Values</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+      <h4>Quality Checked</h4>
+      <p>Every used laptop is inspected and tested before it's listed, so what you see is exactly what you get.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon"><i class="fas fa-tag"></i></div>
+      <h4>Fair Pricing</h4>
+      <p>No inflated markups. We price every machine based on real condition and real market value.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon"><i class="fas fa-handshake"></i></div>
+      <h4>Honest Service</h4>
+      <p>We tell you the truth about a laptop's condition and specs, even if it means a smaller sale.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon"><i class="fas fa-headset"></i></div>
+      <h4>Real Support</h4>
+      <p>Questions after the sale? We're three guys who actually answer the phone and WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ STATS ══════════════ -->
+<section>
+  <div class="stats-strip">
+    <div>
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Customer Support</div>
+    </div>
+    <div>
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Laptops Sold</div>
+    </div>
+    <div>
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Trusted Brands</div>
+    </div>
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Inspected & Tested</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TEAM ══════════════ -->
+<section class="team-wrap">
+  <div class="section-header" style="padding-top:0;">
+    <p class="section-eyebrow">The People Behind WhatTech</p>
+    <h2 class="section-title">Meet the <span>Team</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">QA</div>
+      <div class="team-name">Team Member</div>
+      <div class="team-role">Sourcing & Quality</div>
+      <p class="team-bio">Handles sourcing and quality checks, making sure every laptop meets our standard before it's listed.</p>
+      <div class="team-socials">
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">CS</div>
+      <div class="team-name">Team Member</div>
+      <div class="team-role">Customer Support</div>
+      <p class="team-bio">Leads customer support and sales, making sure every customer gets the right laptop for their needs.</p>
+      <div class="team-socials">
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">OP</div>
+      <div class="team-name">Team Member</div>
+      <div class="team-role">Operations & Tech</div>
+      <p class="team-bio">Runs the website and operations, keeping the store running smoothly day to day.</p>
+      <div class="team-socials">
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CTA BANNER ══════════════ -->
+<section>
+  <div class="cta-banner">
+    <h3>Ready to Find Your Next <span>Laptop?</span></h3>
+    <p>Browse our latest arrivals and best-selling used laptops — all tested, trusted, and priced right.</p>
+    <a href="index.html" class="cta-btn"><i class="fas fa-bag-shopping"></i> Shop Now</a>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-grid">
+    <!-- Brand -->
+    <div class="footer-brand">
+      <div class="nav-logo">What<span>Tech</span></div>
+      <p class="footer-tagline">Lebanon's trusted destination for new and certified used laptops. Quality you can count on, prices you'll love.</p>
+      <div class="footer-contact">
+        <a href="tel:+96178843719"><i class="fas fa-phone"></i> +96178843719</a>
+        <a href="mailto:whattech4@gmail.com"><i class="fas fa-envelope"></i> whattech4@gmail.com</a>
+        <a href="#"><i class="fas fa-location-dot"></i> Beirut, Lebanon</a>
+      </div>
+    </div>
+    <!-- Shop -->
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="new-laptops.html">New Laptops</a></li>
+        <li><a href="used-laptops.html">Used Laptops</a></li>
+        <li><a href="#">Gaming Laptops</a></li>
+        <li><a href="#">Business Laptops</a></li>
+        <li><a href="#">Accessories</a></li>
+      </ul>
+    </div>
+    <!-- Info -->
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="about.html">About WhatTech</a></li>
+        <li><a href="#">Warranty Policy</a></li>
+        <li><a href="#">Return Policy</a></li>
+        <li><a href="#">Delivery</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 WhatTech. All rights reserved.</span>
+  </div>
+</footer>
+
+<!-- ══════════════ WHATSAPP WIDGET ══════════════ -->
+<div class="wa-widget">
+  <div class="wa-socials" id="waSocials">
+    <a href="https://www.instagram.com/whattech.tech/" class="wa-social-btn instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@whattech0" class="wa-social-btn tiktok"    title="TikTok"><i class="fab fa-tiktok"></i></a>
+    <a href="https://wa.me/+96178843719" class="wa-social-btn whatsapp"  title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  </div>
+  <button class="wa-main-btn" id="waBtn" title="Contact us on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </button>
+</div>
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+document.getElementById('waBtn').addEventListener('click', function(){
+  const socials = document.getElementById('waSocials');
+  socials.classList.toggle('open');
+  this.innerHTML = socials.classList.contains('open')
+    ? '<i class="fas fa-times"></i>'
+    : '<i class="fab fa-whatsapp"></i>';
+});
+</script>
+</body>
+</html>

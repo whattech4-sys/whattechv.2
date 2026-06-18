@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WhatTech | Home Screen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* ─── RESET & BASE ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #0A1628;
+      --blue:   #1E6FFF;
+      --blue2:  #0D4FC0;
+      --white:  #F8FAFF;
+      --slate:  #8B9BB4;
+      --gold:   #FFB800;
+      --card-bg:#101E36;
+      --border: rgba(30,111,255,.25);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px;
+      height: 64px;
+      background: rgba(10,22,40,.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.7rem; font-weight: 700;
+      color: var(--white);
+      letter-spacing: 2px;
+    }
+    .nav-logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--slate);
+      font-size: .9rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--blue); color: #fff;
+      border: none; padding: 9px 22px; border-radius: 6px;
+      font-family: 'Inter', sans-serif; font-size: .85rem; font-weight: 600;
+      cursor: pointer; transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--blue2); }
+
+    /* ─── HERO SLIDESHOW (brands) ─── */
+    .hero-section {
+      position: relative; margin-top: 64px;
+      width: 100%; height: 520px; overflow: hidden;
+    }
+    .hero-slide {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity .9s ease;
+    }
+    .hero-slide.active { opacity: 1; z-index: 1; }
+    .hero-slide img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    /* scan-line signature */
+    .hero-section::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(30,111,255,.03) 0px,
+        rgba(30,111,255,.03) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    }
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 3;
+      background: linear-gradient(135deg, rgba(10,22,40,.82) 0%, rgba(10,22,40,.35) 100%);
+      display: flex; flex-direction: column; align-items: flex-start;
+      justify-content: center; padding: 0 80px;
+    }
+    .hero-tag {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: .8rem; letter-spacing: 4px; font-weight: 600;
+      color: var(--blue); text-transform: uppercase; margin-bottom: 14px;
+    }
+    .hero-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 700; line-height: 1.1; max-width: 560px;
+    }
+    .hero-title em { font-style: normal; color: var(--gold); }
+    .hero-sub {
+      margin-top: 16px; color: var(--slate);
+      font-size: 1rem; max-width: 420px; line-height: 1.6;
+    }
+    .hero-dots {
+      position: absolute; bottom: 22px; left: 50%;
+      transform: translateX(-50%); z-index: 4;
+      display: flex; gap: 10px;
+    }
+    .hero-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--slate); cursor: pointer;
+      transition: background .3s, transform .3s;
+    }
+    .hero-dot.active { background: var(--blue); transform: scale(1.4); }
+
+    /* ─── LOGO SLIDESHOW ─── */
+    .logo-strip {
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0;
+      overflow: hidden; position: relative;
+    }
+    .logo-track {
+      display: flex; gap: 60px; align-items: center;
+      animation: logoScroll 22s linear infinite;
+      width: max-content;
+    }
+    .logo-track:hover { animation-play-state: paused; }
+    @keyframes logoScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .logo-item {
+      display: flex; align-items: center; gap: 10px;
+      opacity: .55; transition: opacity .3s; white-space: nowrap;
+      font-family: 'Rajdhani', sans-serif; font-size: 1.1rem;
+      font-weight: 700; letter-spacing: 1px; color: var(--white);
+    }
+    .logo-item:hover { opacity: 1; }
+    .logo-item i { font-size: 1.6rem; color: var(--blue); }
+
+    /* ─── SECTION HEADER ─── */
+    .section-header {
+      text-align: center; padding: 64px 40px 36px;
+    }
+    .section-eyebrow {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: .75rem; letter-spacing: 5px; font-weight: 600;
+      color: var(--blue); text-transform: uppercase; margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700; line-height: 1.2;
+    }
+    .section-title span { color: var(--gold); }
+    .section-line {
+      width: 48px; height: 3px; background: var(--blue);
+      margin: 16px auto 0; border-radius: 2px;
+    }
+
+    /* ─── PRODUCT GRID ─── */
+    .products-wrap { padding: 0 40px 60px; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px; max-width: 1280px; margin: 0 auto;
+    }
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(30,111,255,.18);
+    }
+    .product-img-wrap {
+      position: relative; background: #0D1A2E;
+      height: 180px; display: flex; align-items: center; justify-content: center;
+    }
+    .product-img-wrap img {
+      width: 100%; height: 100%; object-fit: contain; padding: 16px;
+    }
+    .product-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: var(--blue); color: #fff;
+      font-size: .65rem; font-weight: 700; letter-spacing: 1px;
+      padding: 3px 8px; border-radius: 4px; text-transform: uppercase;
+    }
+    .product-badge.new { background: #00C48C; }
+    .product-badge.used { background: var(--gold); color: var(--navy); }
+    .product-info { padding: 16px; }
+    .product-brand {
+      font-size: .7rem; color: var(--slate); letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 4px;
+    }
+    .product-name {
+      font-family: 'Rajdhani', sans-serif; font-size: 1.05rem;
+      font-weight: 600; line-height: 1.3; margin-bottom: 10px;
+    }
+    .product-specs {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;
+    }
+    .spec-pill {
+      background: rgba(30,111,255,.12); border: 1px solid rgba(30,111,255,.25);
+      color: var(--slate); font-size: .65rem; padding: 3px 8px;
+      border-radius: 20px;
+    }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .product-price {
+      font-family: 'Rajdhani', sans-serif; font-size: 1.25rem;
+      font-weight: 700; color: var(--gold);
+    }
+    .product-price sub { font-size: .7rem; color: var(--slate); margin-left: 2px; }
+    .add-btn {
+      background: var(--blue); border: none; color: #fff;
+      width: 34px; height: 34px; border-radius: 8px;
+      font-size: .9rem; cursor: pointer; transition: background .2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .add-btn:hover { background: var(--blue2); }
+
+    /* ─── BEST SELLERS ─── */
+    .bestsellers-bg {
+      background: linear-gradient(180deg, var(--navy) 0%, #061020 100%);
+      border-top: 1px solid var(--border);
+    }
+    .bs-meta {
+      text-align: center; font-size: .8rem; color: var(--slate);
+      margin-top: -20px; margin-bottom: 30px;
+    }
+    .bs-meta i { color: var(--gold); margin-right: 5px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #060F1E;
+      border-top: 1px solid var(--border);
+      padding: 56px 40px 32px;
+    }
+    .footer-grid {
+      max-width: 1280px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 40px;
+      padding-bottom: 40px; border-bottom: 1px solid var(--border);
+    }
+    .footer-brand .nav-logo { font-size: 1.9rem; }
+    .footer-tagline {
+      color: var(--slate); font-size: .85rem;
+      margin-top: 10px; line-height: 1.6; max-width: 280px;
+    }
+    .footer-contact { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .footer-contact a {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--slate); text-decoration: none; font-size: .88rem;
+      transition: color .2s;
+    }
+    .footer-contact a:hover { color: var(--white); }
+    .footer-contact i { color: var(--blue); width: 16px; }
+    .footer-col h4 {
+      font-family: 'Rajdhani', sans-serif; font-size: 1rem;
+      font-weight: 700; letter-spacing: 1px; margin-bottom: 16px;
+      color: var(--white);
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a {
+      text-decoration: none; color: var(--slate); font-size: .85rem;
+      transition: color .2s;
+    }
+    .footer-col ul a:hover { color: var(--white); }
+    .social-icons { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+    .social-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--card-bg); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--slate); font-size: 1rem;
+      transition: background .2s, color .2s, border-color .2s;
+      text-decoration: none;
+    }
+    .social-icon:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .footer-bottom {
+      max-width: 1280px; margin: 28px auto 0;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: .78rem; color: var(--slate);
+    }
+
+    /* ─── WHATSAPP WIDGET ─── */
+    .wa-widget {
+      position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+    }
+    .wa-socials {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      opacity: 0; transform: translateY(20px) scale(.85);
+      pointer-events: none;
+      transition: opacity .35s, transform .35s;
+    }
+    .wa-socials.open {
+      opacity: 1; transform: translateY(0) scale(1); pointer-events: all;
+    }
+    .wa-social-btn {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; color: #fff; text-decoration: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,.4);
+      transition: transform .2s;
+    }
+    .wa-social-btn:hover { transform: scale(1.1); }
+    .wa-social-btn.instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+    .wa-social-btn.tiktok    { background: #010101; border: 2px solid #69C9D0; }
+    .wa-social-btn.whatsapp  { background: #25D366; }
+    .wa-main-btn {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; color: #fff; cursor: pointer;
+      box-shadow: 0 6px 24px rgba(37,211,102,.5);
+      transition: transform .2s, box-shadow .2s;
+      border: none;
+    }
+    .wa-main-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 30px rgba(37,211,102,.65);
+    }
+    /* pulse ring */
+    .wa-main-btn::after {
+      content: ''; position: absolute;
+      width: 58px; height: 58px; border-radius: 50%;
+      border: 2px solid #25D366; animation: waPulse 2s infinite;
+    }
+    @keyframes waPulse {
+      0%   { transform: scale(1); opacity: .8; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero-overlay { padding: 0 32px; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero-section { height: 380px; }
+      .hero-overlay { padding: 0 24px; }
+      .products-wrap { padding: 0 16px 40px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .section-header { padding: 48px 20px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav>
+  <div class="nav-logo">What<span>Tech</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="new-laptops.html">New Laptops</a></li>
+    <li><a href="used-laptops.html">Used Laptops</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Shop Now</button>
+</nav>
+
+<!-- ══════════════ HERO SLIDESHOW ══════════════ -->
+<section class="hero-section" id="heroSlider">
+  <!-- Slides are injected by JS -->
+  <div class="hero-overlay">
+    <p class="hero-tag" id="heroTag">Dell</p>
+    <h1 class="hero-title" id="heroTitle">Power That <em>Performs.</em><br>Precision Built.</h1>
+    <p class="hero-sub" id="heroSub">From budget picks to powerhouses — every laptop at WhatTech is tested, trusted, and priced right.</p>
+  </div>
+  <div class="hero-dots" id="heroDots"></div>
+</section>
+
+<!-- ══════════════ LOGO STRIP ══════════════ -->
+<div class="logo-strip">
+  <div class="logo-track" id="logoTrack">
+    <!-- doubled for infinite scroll -->
+  </div>
+</div>
+
+<!-- ══════════════ LATEST PRODUCTS ══════════════ -->
+<section>
+  <div class="section-header">
+    <p class="section-eyebrow">Just Arrived</p>
+    <h2 class="section-title">Latest <span>Products</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="products-wrap">
+    <div class="products-grid" id="latestGrid"></div>
+  </div>
+</section>
+
+<!-- ══════════════ BEST SELLERS ══════════════ -->
+<section class="bestsellers-bg">
+  <div class="section-header">
+    <p class="section-eyebrow">Top Picks</p>
+    <h2 class="section-title">Best <span>Sellers</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="products-wrap">
+    <div class="products-grid" id="bestGrid"></div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-grid">
+    <!-- Brand -->
+    <div class="footer-brand">
+      <div class="nav-logo">What<span>Tech</span></div>
+      <p class="footer-tagline">Lebanon's trusted destination for new and certified used laptops. Quality you can count on, prices you'll love.</p>
+      <div class="footer-contact">
+        <a href="tel:+96178843719"><i class="fas fa-phone"></i> +96178843719</a>
+        <a href="mailto:whattech4@gmail.com"><i class="fas fa-envelope"></i> whattech4@gmail.com</a>
+        <a href="#"><i class="fas fa-location-dot"></i> Beirut, Lebanon</a>
+      </div>
+    </div>
+    <!-- Shop -->
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="new-laptops.html">New Laptops</a></li>
+        <li><a href="used-laptops.html">Used Laptops</a></li>
+        <li><a href="#">Gaming Laptops</a></li>
+        <li><a href="#">Business Laptops</a></li>
+        <li><a href="#">Accessories</a></li>
+      </ul>
+    </div>
+    <!-- Info -->
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="about.html">About WhatTech</a></li>
+        <li><a href="#">Warranty Policy</a></li>
+        <li><a href="#">Return Policy</a></li>
+        <li><a href="#">Delivery</a></li>
+        <li><a href="contact.html">Contact Us</a></li></ul>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 WhatTech. All rights reserved.</span>
+  </div>
+</footer>
+
+<!-- ══════════════ WHATSAPP WIDGET ══════════════ -->
+<div class="wa-widget">
+  <div class="wa-socials" id="waSocials">
+    <a href="https://www.instagram.com/whattech.tech/" class="wa-social-btn instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@whattech0" class="wa-social-btn tiktok"    title="TikTok"><i class="fab fa-tiktok"></i></a>
+    <a href="https://wa.me/+96178843719" class="wa-social-btn whatsapp"  title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  </div>
+  <button class="wa-main-btn" id="waBtn" title="Contact us on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </button>
+</div>
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+/* ── DATA (replace with real PHP/MySQL fetch in production) ── */
+const BRANDS = [
+  { name:"Dell",     icon:"fas fa-laptop" },
+  { name:"HP",       icon:"fas fa-laptop-code" },
+  { name:"Lenovo",   icon:"fas fa-laptop" },
+  { name:"Apple",    icon:"fab fa-apple" },
+  { name:"Asus",     icon:"fas fa-microchip" },
+  { name:"Acer",     icon:"fas fa-laptop" },
+  { name:"MSI",      icon:"fas fa-gamepad" },
+  { name:"Samsung",  icon:"fas fa-mobile-screen" },
+  { name:"Toshiba",  icon:"fas fa-hard-drive" },
+  { name:"Razer",    icon:"fas fa-dragon" },
+];
+
+const HERO_SLIDES = [
+  { brand:"Dell",   color:"#0076CE",
+    title:"Power That <em>Performs.</em><br>Precision Built.",
+    sub:"Dell machines tested to last — new & used options available.",
+    bg:"linear-gradient(135deg,#001626,#003560)" },
+  { brand:"Apple",  color:"#A2AAAD",
+    title:"Think Different.<br><em>Pay Less.</em>",
+    sub:"Certified pre-owned MacBooks at WhatTech — same performance, real savings.",
+    bg:"linear-gradient(135deg,#1a1a1a,#2d2d2d)" },
+  { brand:"Lenovo", color:"#E2231A",
+    title:"Built for<br><em>Business & Beyond.</em>",
+    sub:"ThinkPads and IdeaPads ready to work as hard as you do.",
+    bg:"linear-gradient(135deg,#1a0000,#3a0000)" },
+  { brand:"Asus",   color:"#00A0E4",
+    title:"Game.<br><em>Create. Dominate.</em>",
+    sub:"ROG and ZenBook series — your edge starts here.",
+    bg:"linear-gradient(135deg,#001a26,#003040)" },
+  { brand:"HP",     color:"#0096D6",
+    title:"Everyday Power,<br><em>Every Budget.</em>",
+    sub:"Reliable HP laptops for students, creators, and professionals.",
+    bg:"linear-gradient(135deg,#000d1a,#001d3a)" },
+];
+
+/* Placeholder laptop image URLs (royalty-free/demo) */
+const LAPTOP_IMG = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80";
+
+const LATEST_PRODUCTS = [
+  { id:1,  brand:"Dell",    name:"XPS 15 9530",           price:2199, condition:"new",  specs:["i9-13900H","32GB RAM","1TB SSD","15.6\" OLED"] },
+  { id:2,  brand:"Apple",   name:"MacBook Pro 14\" M3",   price:1999, condition:"new",  specs:["M3 Pro","18GB","512GB","14\" Liquid Retina"] },
+  { id:3,  brand:"Lenovo",  name:"ThinkPad X1 Carbon",    price:1599, condition:"new",  specs:["i7-1365U","16GB","512GB","14\" IPS"] },
+  { id:4,  brand:"Asus",    name:"ROG Zephyrus G14",      price:1749, condition:"new",  specs:["Ryzen 9 7945HX","32GB","1TB","14\" QHD+"] },
+  { id:5,  brand:"HP",      name:"Spectre x360 14",       price:1450, condition:"new",  specs:["i7-1355U","16GB","512GB","14\" AMOLED"] },
+  { id:6,  brand:"MSI",     name:"Titan GT77 HX",         price:2999, condition:"new",  specs:["i9-13980HX","64GB","2TB","17.3\" UHD"] },
+  { id:7,  brand:"Acer",    name:"Predator Helios 16",    price:1299, condition:"new",  specs:["i7-13700HX","16GB","512GB","16\" WQXGA"] },
+  { id:8,  brand:"Samsung", name:"Galaxy Book3 Ultra",    price:2499, condition:"new",  specs:["i9-13900H","32GB","1TB","16\" AMOLED"] },
+];
+
+const BEST_SELLERS = [
+  { id:10, brand:"HP",     name:"HP 250 G9",              price:349,  condition:"used", specs:["i3-1215U","8GB","256GB SSD","15.6\" FHD"] },
+  { id:11, brand:"Lenovo", name:"IdeaPad 3 Gen 7",        price:399,  condition:"used", specs:["Ryzen 5 5500U","8GB","512GB","15.6\" FHD"] },
+  { id:12, brand:"Dell",   name:"Inspiron 15 3000",       price:429,  condition:"used", specs:["i5-1135G7","8GB","512GB","15.6\" FHD"] },
+  { id:13, brand:"Acer",   name:"Aspire 5 A515",          price:459,  condition:"used", specs:["Ryzen 5 7530U","8GB","512GB","15.6\" FHD"] },
+  { id:14, brand:"Asus",   name:"VivoBook 15",            price:499,  condition:"used", specs:["i5-1235U","8GB","512GB","15.6\" FHD"] },
+  { id:15, brand:"Apple",  name:"MacBook Air M1",         price:799,  condition:"used", specs:["M1","8GB","256GB","13.3\" Retina"] },
+  { id:16, brand:"Dell",   name:"Latitude 5530",          price:899,  condition:"used", specs:["i7-1265U","16GB","512GB","15.6\" FHD"] },
+  { id:17, brand:"Lenovo", name:"ThinkPad T14s Gen 3",    price:999,  condition:"used", specs:["i7-1260P","16GB","512GB","14\" IPS"] },
+];
+
+/* ── HERO SLIDESHOW ── */
+(function initHero(){
+  const section = document.getElementById('heroSlider');
+  const tagEl   = document.getElementById('heroTag');
+  const titleEl = document.getElementById('heroTitle');
+  const subEl   = document.getElementById('heroSub');
+  const dotsEl  = document.getElementById('heroDots');
+
+  // Create bg slide divs
+  HERO_SLIDES.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'hero-slide' + (i===0?' active':'');
+    div.style.background = s.bg;
+    section.insertBefore(div, section.firstChild);
+  });
+
+  const slides = section.querySelectorAll('.hero-slide');
+
+  // Dots
+  HERO_SLIDES.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'hero-dot' + (i===0?' active':'');
+    d.addEventListener('click', () => goTo(i));
+    dotsEl.appendChild(d);
+  });
+
+  let current = 0;
+  function goTo(n){
+    slides[current].classList.remove('active');
+    dotsEl.children[current].classList.remove('active');
+    current = (n + HERO_SLIDES.length) % HERO_SLIDES.length;
+    slides[current].classList.add('active');
+    dotsEl.children[current].classList.add('active');
+    const s = HERO_SLIDES[current];
+    tagEl.textContent   = s.brand;
+    tagEl.style.color   = s.color;
+    titleEl.innerHTML   = s.title;
+    subEl.textContent   = s.sub;
+  }
+  setInterval(() => goTo(current + 1), 4500);
+})();
+
+/* ── LOGO STRIP ── */
+(function initLogos(){
+  const track = document.getElementById('logoTrack');
+  const items = [...BRANDS, ...BRANDS]; // doubled for infinite
+  items.forEach(b => {
+    const el = document.createElement('div');
+    el.className = 'logo-item';
+    el.innerHTML = `<i class="${b.icon}"></i>${b.name}`;
+    track.appendChild(el);
+  });
+})();
+
+/* ── RENDER CARD ── */
+function renderCard(p){
+  const condLabel = p.condition === 'new' ? 'New' : 'Used';
+  const condClass = p.condition === 'new' ? 'new' : 'used';
+  return `
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="${LAPTOP_IMG}" alt="${p.name}" loading="lazy"/>
+        <span class="product-badge ${condClass}">${condLabel}</span>
+      </div>
+      <div class="product-info">
+        <p class="product-brand">${p.brand}</p>
+        <p class="product-name">${p.name}</p>
+        <div class="product-specs">
+          ${p.specs.map(s=>`<span class="spec-pill">${s}</span>`).join('')}
+        </div>
+        <div class="product-footer">
+          <div class="product-price">$${p.price.toLocaleString()} <sub>USD</sub></div>
+          <button class="add-btn" title="Add to cart"><i class="fas fa-cart-plus"></i></button>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ── LATEST PRODUCTS ── */
+document.getElementById('latestGrid').innerHTML = LATEST_PRODUCTS.map(renderCard).join('');
+
+/* ── BEST SELLERS (sorted cheapest first, auto-refresh every 30s) ── */
+function renderBestSellers(){
+  const sorted = [...BEST_SELLERS].sort((a,b) => a.price - b.price);
+  document.getElementById('bestGrid').innerHTML = sorted.map(renderCard).join('');
+}
+renderBestSellers();
+setInterval(renderBestSellers, 30000); // refresh every 30 sec (in real app: re-fetch from server)
+
+/* ── WHATSAPP WIDGET ── */
+document.getElementById('waBtn').addEventListener('click', function(){
+  const socials = document.getElementById('waSocials');
+  socials.classList.toggle('open');
+  this.innerHTML = socials.classList.contains('open')
+    ? '<i class="fas fa-times"></i>'
+    : '<i class="fab fa-whatsapp"></i>';
+});
+</script>
+</body>
+</html>
